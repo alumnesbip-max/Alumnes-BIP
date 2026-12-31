@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Com funcionen els músculs i els ossos — Web interactiva</title>
+    <meta
+      name="description"
+      content="Web educativa interactiva en català sobre el sistema muscular: tipus de músculs, simuladors de moviment i respiració, mapa corporal clicable de 13 músculs i qüestionari."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Inici">
+          <span class="brand-badge" aria-hidden="true">💪</span>
+          <span class="brand-text">Sistema <strong>Muscular</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="Navegació principal">
+          <a href="#com-funcionen">Com funcionen</a>
+          <a href="#explorador">Mapa del cos</a>
+          <a href="#fitxes">Fitxes (13)</a>
+          <a href="#joc" class="nav-cta">Posa't a prova</a>
+        </nav>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Obre el menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill-tag">✨ Ciències Naturals · Versió interactiva</span>
+            <h1>Com funcionen els <span class="highlight-amber">músculs</span> i els <span class="highlight-indigo">ossos</span></h1>
+            <p class="hero-lead">
+              El nostre cos està format per parts que treballen juntes per permetre'ns caminar,
+              córrer, saltar o somriure. Descobreix com actuen els <strong>músculs</strong>,
+              explora el mapa interactiu del cos i posa a prova el que has après!
+            </p>
+            <div class="hero-actions">
+              <a href="#explorador" class="btn btn-primary">Explora el cos humà</a>
+              <a href="#joc" class="btn btn-secondary">Fes el qüestionari</a>
+            </div>
+            <ul class="hero-stats" aria-label="Resum del contingut">
+              <li><strong>3</strong><span>tipus de músculs</span></li>
+              <li><strong>13</strong><span>músculs i grups</span></li>
+              <li><strong>2</strong><span>simuladors i 2 jocs</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-card" aria-hidden="true">
+            <div class="hero-mini-label">Previsualització interactiva</div>
+            <div class="hero-svg-pair" id="heroPreview"></div>
+            <p class="hero-card-caption">
+              Clica qualsevol múscul al mapa per veure <strong>on es troba</strong> i <strong>quina funció té</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 1: QUÈ SÓN I COM FUNCIONEN -->
+      <section class="section" id="com-funcionen">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">1 · Fonaments</span>
+            <h2>Què són els músculs?</h2>
+            <p>
+              Són teixits especials del cos que tenen la capacitat de <strong>contraure's</strong> (fer-se curts)
+              i <strong>estirar-se</strong>. Quan es contrauen, tiren de les parts unides a ells —com els ossos,
+              mitjançant els <strong>tendons</strong>— i fan que el cos es mogui.
+            </p>
+          </div>
+
+          <div class="types-grid" id="muscleTypesGrid"></div>
+
+          <!-- SIMULADORS INTERACTIUS -->
+          <div class="simulators-grid">
+            <!-- Simulador 1: Bíceps i Tríceps -->
+            <article class="sim-card">
+              <div class="sim-header">
+                <span class="sim-badge">Simulador 1 · Parelles antagonistes</span>
+                <h3>Bíceps i tríceps en acció</h3>
+                <p>
+                  Els músculs treballen <strong>en parelles</strong> a cada articulació. Quan un es contreu,
+                  l'oposat es relaxa. Mou el control per veure com funciona el braç!
+                </p>
+              </div>
+
+              <div class="sim-stage">
+                <svg id="armSimSvg" viewBox="0 0 360 245" class="sim-svg" role="img" aria-label="Simulador interactiu de bíceps i tríceps">
+                  <defs>
+                    <filter id="softShadow" x="-10%" y="-10%" width="130%" height="130%">
+                      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12" />
+                    </filter>
+                  </defs>
+                  <!-- Fons guia -->
+                  <circle cx="145" cy="52" r="28" fill="#EEF2FF" />
+                  <circle cx="145" cy="142" r="20" fill="#FFF7ED" />
+
+                  <!-- Espatlla i húmer (os superior vertical) -->
+                  <rect x="137" y="46" width="16" height="98" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+                  <circle cx="145" cy="48" r="11" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+                  <circle cx="145" cy="142" r="9" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+
+                  <!-- Tríceps (darrere del braç, esquerra) -->
+                  <path id="simTriceps" d="M 134 58 C 110 92 110 118 134 138 L 136 58 Z" fill="#94A3B8" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" filter="url(#softShadow)" />
+                  <line x1="134" y1="136" x2="138" y2="144" stroke="#FEF3C7" stroke-width="4" stroke-linecap="round" />
+
+                  <!-- Bíceps (davant del braç, dreta) -->
+                  <path id="simBiceps" d="M 156 58 C 188 86 188 118 156 138 L 154 58 Z" fill="#EF4444" stroke="#991B1B" stroke-width="1.6" stroke-linejoin="round" filter="url(#softShadow)" />
+                  <line id="simBicepsTendon" x1="156" y1="136" x2="162" y2="144" stroke="#FEF3C7" stroke-width="4" stroke-linecap="round" />
+
+                  <!-- Avantbraç i mà (grup que gira al voltant del colze 145,142) -->
+                  <g id="simForearm" transform="rotate(-10 145 142)">
+                    <rect x="145" y="134" width="98" height="16" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+                    <circle cx="250" cy="142" r="14" fill="#FDE68A" stroke="#D97706" stroke-width="2" />
+                    <text x="250" y="147" text-anchor="middle" font-size="13">🎒</text>
+                  </g>
+
+                  <!-- Articulació del colze -->
+                  <circle cx="145" cy="142" r="6" fill="#4F46E5" stroke="#fff" stroke-width="2" />
+
+                  <!-- Línies guia -->
+                  <line x1="94" y1="98" x2="122" y2="98" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3" />
+                  <line x1="176" y1="74" x2="218" y2="54" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3" />
+
+                  <!-- Etiquetes sense superposició -->
+                  <g font-family="Nunito, sans-serif" font-weight="800">
+                    <text x="16" y="94" fill="#334155" font-size="12.5">Tríceps</text>
+                    <text id="simTricepsState" x="16" y="110" fill="#64748B" font-size="10.5" font-weight="700">Relaxat</text>
+
+                    <text x="224" y="48" fill="#991B1B" font-size="12.5">Bíceps</text>
+                    <text id="simBicepsState" x="224" y="64" fill="#DC2626" font-size="10.5" font-weight="700">Contret</text>
+
+                    <text x="116" y="158" text-anchor="end" fill="#4F46E5" font-size="11">Colze</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="sim-controls">
+                <div class="sim-btn-row">
+                  <button type="button" class="chip-btn" id="armExtendBtn">Estiro el braç</button>
+                  <button type="button" class="chip-btn active" id="armFlexBtn">Doblego el braç</button>
+                </div>
+                <label class="range-label" for="armRange">
+                  <span>Estirat</span>
+                  <input type="range" id="armRange" min="0" max="100" value="78" aria-label="Grau de flexió del braç" />
+                  <span>Doblegat</span>
+                </label>
+                <p class="sim-feedback" id="armFeedback"></p>
+              </div>
+            </article>
+
+            <!-- Simulador 2: Respiració i Diafragma -->
+            <article class="sim-card">
+              <div class="sim-header">
+                <span class="sim-badge sim-badge-blue">Simulador 2 · Respiració</span>
+                <h3>El diafragma i els pulmons</h3>
+                <p>
+                  El diafragma separa el pit de l'abdomen. Quan <strong>inspirem</strong> es contreu i baixa;
+                  quan <strong>exhalem</strong> es relaxa i puja.
+                </p>
+              </div>
+
+              <div class="sim-stage">
+                <svg id="breathSimSvg" viewBox="0 0 320 245" class="sim-svg" role="img" aria-label="Simulador de respiració amb el diafragma">
+                  <!-- Tràquea -->
+                  <rect x="150" y="16" width="20" height="44" rx="7" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" />
+                  <path d="M 150 56 L 122 76 M 170 56 L 198 76" stroke="#94A3B8" stroke-width="6" stroke-linecap="round" />
+
+                  <!-- Caixa toràcica -->
+                  <ellipse cx="160" cy="116" rx="88" ry="70" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="6 5" />
+
+                  <!-- Pulmó esquerre i dret -->
+                  <g id="lungGroup" transform="translate(160 112) scale(1.06)">
+                    <path d="M -10 -46 C -48 -46 -64 -8 -60 32 C -58 46 -22 44 -8 34 Z" fill="#FCA5A5" stroke="#DC2626" stroke-width="2" />
+                    <path d="M 10 -46 C 48 -46 64 -8 60 32 C 58 46 22 44 8 34 Z" fill="#FCA5A5" stroke="#DC2626" stroke-width="2" />
+                  </g>
+
+                  <!-- Fletxes d'aire -->
+                  <g id="airArrows" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <path d="M 160 4 L 160 28" />
+                    <path d="M 153 21 L 160 29 L 167 21" />
+                  </g>
+
+                  <!-- Diafragma -->
+                  <path id="simDiaphragm" d="M 80 174 Q 160 184 240 174" fill="none" stroke="#EF4444" stroke-width="11" stroke-linecap="round" />
+
+                  <!-- Etiquetes -->
+                  <g font-family="Nunito, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">
+                    <text x="160" y="216" fill="#B91C1C" id="breathLabel">Diafragma: baixa (es contreu)</text>
+                    <text x="160" y="233" fill="#2563EB" font-size="10.5" id="airLabel">L'aire entra als pulmons</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="sim-controls">
+                <div class="sim-btn-row">
+                  <button type="button" class="chip-btn active" id="inhaleBtn">Inspiro (agafo aire)</button>
+                  <button type="button" class="chip-btn" id="exhaleBtn">Exhalo (expulso aire)</button>
+                  <button type="button" class="chip-btn chip-btn-ghost" id="autoBreathBtn">▶ Automàtic</button>
+                </div>
+                <p class="sim-feedback" id="breathFeedback"></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 2: EXPLORADOR INTERACTIU DEL COS -->
+      <section class="section section-alt" id="explorador">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">2 · Mapa interactiu</span>
+            <h2>Quins músculs existeixen?</h2>
+            <p>
+              Toca qualsevol zona del cos (frontal o posterior) per conèixer el nom del múscul,
+              on es troba, quina funció té i amb quin altre múscul fa parella.
+            </p>
+          </div>
+
+          <div class="explorer-layout">
+            <!-- Mapes SVG -->
+            <div class="body-stage">
+              <div class="body-toolbar">
+                <div class="view-tabs" role="tablist" aria-label="Vista del cos">
+                  <button type="button" class="view-tab active" data-view-filter="both">Davant i darrere</button>
+                  <button type="button" class="view-tab" data-view-filter="front">Frontal</button>
+                  <button type="button" class="view-tab" data-view-filter="back">Posterior</button>
+                </div>
+                <label class="toggle-internal">
+                  <input type="checkbox" id="toggleInternal" checked />
+                  <span>Mostra diafragma (intern)</span>
+                </label>
+              </div>
+
+              <div class="bodies-container" id="explorerBodies"></div>
+              <p class="stage-hint">💡 Passa el ratolí o clica sobre una zona acolorida del cos.</p>
+            </div>
+
+            <!-- Targeta de detall -->
+            <aside class="detail-panel" id="detailPanel" aria-live="polite">
+              <div class="detail-top">
+                <span class="detail-category" id="detailCategory">Braços</span>
+                <span class="detail-view-badge" id="detailViewBadge">Vista frontal</span>
+              </div>
+              <div class="detail-title-row">
+                <span class="detail-icon" id="detailIcon" aria-hidden="true">💪</span>
+                <h3 id="detailName">Bíceps</h3>
+              </div>
+
+              <div class="detail-block">
+                <h4 id="detailLocationLabel">On es troba?</h4>
+                <p id="detailLocation"></p>
+              </div>
+
+              <div class="detail-block">
+                <h4 id="detailFunctionLabel">Quina funció té?</h4>
+                <p id="detailFunction"></p>
+              </div>
+
+              <div class="detail-tip">
+                <strong>Sabies que...?</strong>
+                <p id="detailTip"></p>
+              </div>
+
+              <div class="detail-pair" id="detailPairWrap" hidden>
+                <span>Treballa en parella amb:</span>
+                <button type="button" class="pair-btn" id="detailPairBtn"></button>
+              </div>
+
+              <div class="detail-nav">
+                <button type="button" class="btn-outline-sm" id="prevMuscleBtn">← Anterior</button>
+                <span class="detail-counter" id="detailCounter">1 / 13</span>
+                <button type="button" class="btn-outline-sm" id="nextMuscleBtn">Següent →</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 3: CATÀLEG / FITXES -->
+      <section class="section" id="fitxes">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">3 · Repàs ràpid</span>
+            <h2>Totes les fitxes dels músculs</h2>
+            <p>Filtra per zona del cos o cerca pel nom per repassar ràpidament abans d'un examen.</p>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="filter-chips" id="categoryFilters" role="group" aria-label="Filtra per categoria"></div>
+            <div class="search-wrap">
+              <span aria-hidden="true">🔍</span>
+              <input type="search" id="muscleSearch" placeholder="Cerca un múscul (ex. tríceps)..." aria-label="Cerca un múscul" />
+            </div>
+          </div>
+
+          <div class="cards-grid" id="muscleCardsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECCIÓ 4: JOCS I QÜESTIONARI -->
+      <section class="section section-alt" id="joc">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">4 · Posa't a prova</span>
+            <h2>Demostra què saps!</h2>
+            <p>Tria entre el qüestionari de preguntes o el repte interactiu de trobar cada múscul al cos.</p>
+          </div>
+
+          <div class="game-mode-switch" role="tablist" aria-label="Mode de joc">
+            <button type="button" class="mode-btn active" data-game-mode="quiz">📝 Qüestionari (10 preguntes)</button>
+            <button type="button" class="mode-btn" data-game-mode="locate">🎯 Troba el múscul al cos</button>
+          </div>
+
+          <!-- Mode Qüestionari -->
+          <div class="game-panel" id="quizPanel">
+            <div class="quiz-card" id="quizCard">
+              <div class="quiz-progress-row">
+                <span id="quizStepText">Pregunta 1 de 10</span>
+                <span class="score-pill">Encerts: <strong id="quizScore">0</strong></span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="quizProgressFill"></div>
+              </div>
+
+              <h3 class="quiz-question" id="quizQuestion"></h3>
+              <div class="quiz-options" id="quizOptions"></div>
+              <div class="quiz-feedback" id="quizFeedback" hidden></div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-primary" id="quizNextBtn" hidden>Següent pregunta →</button>
+              </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult" hidden>
+              <div class="result-emoji" id="resultEmoji">🏆</div>
+              <h3 id="resultTitle">Molt bé!</h3>
+              <p id="resultText"></p>
+              <button type="button" class="btn btn-primary" id="quizRestartBtn">Torna a jugar</button>
+            </div>
+          </div>
+
+          <!-- Mode Troba el múscul -->
+          <div class="game-panel" id="locatePanel" hidden>
+            <div class="locate-card">
+              <div class="locate-top">
+                <div>
+                  <span class="locate-kicker" id="locateStepText">Repte 1 de 8</span>
+                  <h3 class="locate-prompt">Clica al cos on es troba: <span class="highlight-amber" id="locateTargetName">Quàdriceps</span></h3>
+                  <p class="locate-hint" id="locateFeedback">Pots clicar tant a la vista frontal com a la posterior.</p>
+                </div>
+                <div class="locate-scores">
+                  <span class="score-pill">Encerts: <strong id="locateScore">0</strong></span>
+                  <span class="score-pill score-pill-muted">Errors: <strong id="locateMistakes">0</strong></span>
+                </div>
+              </div>
+              <div class="bodies-container locate-bodies" id="locateBodies"></div>
+              <div class="locate-actions">
+                <button type="button" class="btn btn-secondary" id="locateSkipBtn">Salta aquest</button>
+                <button type="button" class="btn btn-primary" id="locateRestartBtn" hidden>Nova partida</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">💪 Sistema Muscular — Web educativa interactiva</p>
+          <p class="footer-note">
+            Adaptat del dossier <em>«Com funcionen els músculs i els ossos»</em> de <strong>@paidagogia_</strong>.
+            Textos revisats i ampliats (incloent la descripció correcta del tríceps, la diferència visual entre dors i trapezi,
+            i la concordança en català).
+          </p>
+        </div>
+        <a href="#top" class="btn-outline-sm">↑ Torna a dalt</a>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
